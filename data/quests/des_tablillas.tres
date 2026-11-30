@@ -1,0 +1,17 @@
+[gd_resource type="Resource" script_class="" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/quest_data.gd" id="1_q"]
+
+[resource]
+script = ExtResource("1_q")
+id = &"des_tablillas"
+title = "Las tablillas perdidas"
+description = "El sabio busca 3 tablillas antiguas: junto a la cueva, en el esqueleto de la bestia y en las ruinas del templo."
+quest_type = &"find"
+target_enemy_id = &"tablilla"
+goal = 3
+reward_text = "Recompensa: Amuleto de brasas (resistencia al fuego)"
+reward_item = "amuleto_fuego"
+reward_coins = 0
+consume_items = true
+hint = "Una tablilla esta junto a la entrada de la cueva (norte), otra entre los huesos de la gran bestia (sur, cerca de la mina) y la ultima en las ruinas del templo (noreste), vigilada por momias."

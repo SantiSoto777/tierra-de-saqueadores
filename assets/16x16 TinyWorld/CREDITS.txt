@@ -1,0 +1,14 @@
+16x16 TinyWorld
+===============
+
+Autor: Fliegevogel
+Pagina: https://fliegevogel.itch.io/tinyworld
+Licencia: Creative Commons Attribution (CC BY)
+
+Uso en este proyecto:
+- Archivo: BaseSet.png
+- Se utilizo como base del tileset del exterior (assets/world/TinyWorld_32x32.png / .tres),
+  escalado x2 con filtrado de vecino mas cercano para adaptarlo a las celdas de 32px.
+
+Se permite el uso privado y comercial, pero no la reventa.
+Si el juego se publica, se debe acreditar a Fliegevogel y enlazar la pagina original.

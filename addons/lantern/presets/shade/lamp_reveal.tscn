@@ -1,0 +1,10 @@
+[gd_scene load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://addons/lantern/lantern_shade.gd" id="1_shade"]
+
+[node name="LampReveal" type="Node2D"]
+script = ExtResource("1_shade")
+kind = 8
+radius = 44.0
+softness = 0.4
+darkness = Color(0, 0, 0.0118, 0.9804)

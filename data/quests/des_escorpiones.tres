@@ -1,0 +1,17 @@
+[gd_resource type="Resource" script_class="" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/quest_data.gd" id="1_q"]
+
+[resource]
+script = ExtResource("1_q")
+id = &"des_escorpiones"
+title = "Plaga de escorpiones"
+description = "Los escorpiones atacan a las caravanas. Acaba con 5 escorpiones en las dunas."
+quest_type = &"kill"
+target_enemy_id = &"scorpion"
+goal = 5
+reward_text = "Recompensa: Amuleto de escamas (resistencia al veneno)"
+reward_item = "amuleto_escamas"
+reward_coins = 0
+consume_items = false
+hint = "Los escorpiones rondan las dunas del centro del desierto, entre la ciudad y el obelisco. Reaparecen al rato si te faltan."

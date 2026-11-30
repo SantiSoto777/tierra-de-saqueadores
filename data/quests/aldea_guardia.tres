@@ -1,0 +1,15 @@
+[gd_resource type="Resource" script_class="" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/quest_data.gd" id="1_q"]
+
+[resource]
+script = ExtResource("1_q")
+id = &"aldea_guardia"
+title = "El bandido del camino"
+description = "Un bandido acecha el camino de la cueva. Derrotalo."
+quest_type = &"kill"
+target_enemy_id = &"bandit"
+goal = 1
+reward_text = "Recompensa: 20 monedas"
+reward_item = ""
+reward_coins = 20

@@ -1,0 +1,13 @@
+[gd_resource type="Resource" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/quest_data.gd" id="1_lpwwg"]
+
+[resource]
+script = ExtResource("1_lpwwg")
+id = &"quest_captain"
+title = "El capitan caido"
+description = "Derrota al capitan en la camara del sur."
+quest_type = &"kill"
+target_enemy_id = &"captain"
+goal = 1
+reward_text = "Recompensa: llave de la cripta"

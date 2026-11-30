@@ -1,0 +1,13 @@
+[gd_resource type="Resource" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/quest_data.gd" id="1_gymai"]
+
+[resource]
+script = ExtResource("1_gymai")
+id = &"quest_rats"
+title = "Ratas en la cripta"
+description = "Elimina 3 ratas que infestan la cripta."
+quest_type = &"kill"
+target_enemy_id = &"rat"
+goal = 3
+reward_text = "Recompensa: 100 monedas"

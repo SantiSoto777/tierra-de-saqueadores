@@ -1,0 +1,17 @@
+[gd_resource type="Resource" script_class="" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/quest_data.gd" id="1_q"]
+
+[resource]
+script = ExtResource("1_q")
+id = &"aldea_excalibur"
+title = "La espada del lago"
+description = "La Dama del lago dice que Excalibur duerme clavada en una piedra del bosque antiguo, al noreste, mas alla del estanque. Solo un corazon valiente puede sacarla."
+quest_type = &"find"
+target_enemy_id = &"excalibur"
+goal = 1
+reward_text = "Recompensa: Excalibur y su Juicio de Avalon (+30 monedas)"
+reward_item = ""
+reward_coins = 30
+consume_items = false
+hint = "Ve al bosque antiguo del noreste (cruza el estanque, donde rondan los lobos) y busca la piedra que brilla con luz dorada."

@@ -1,0 +1,18 @@
+[gd_resource type="Resource" script_class="LanternSkyLook" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://addons/lantern/lantern_sky_look.gd" id="1_look"]
+
+[resource]
+script = ExtResource("1_look")
+title = "Golden Hour"
+ambient = Color(1, 0.7686, 0.502, 1)
+lights_on = 0.05
+contrast = 1.12
+saturation = 1.2
+highlight_tint = Color(1, 0.9412, 0.7059, 1)
+shadow_tint = Color(0.6588, 0.5647, 0.7843, 1)
+sun_dir = Vector2(-1.0, -0.45)
+sun_strength = 1.0
+sun_color = Color(1, 0.7451, 0.3765, 1)
+shafts = 0.85
+shaft_width = 26.0

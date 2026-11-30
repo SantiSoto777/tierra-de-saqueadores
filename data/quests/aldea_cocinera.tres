@@ -1,0 +1,15 @@
+[gd_resource type="Resource" script_class="" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/quest_data.gd" id="1_q"]
+
+[resource]
+script = ExtResource("1_q")
+id = &"aldea_cocinera"
+title = "Cazador de jabalies"
+description = "La cocinera necesita carne para el guiso del pueblo. Caza 3 jabalies en el bosque."
+quest_type = &"kill"
+target_enemy_id = &"boar"
+goal = 3
+reward_text = "Recompensa: 15 monedas y la cocinera te asa la carne"
+reward_item = ""
+reward_coins = 15

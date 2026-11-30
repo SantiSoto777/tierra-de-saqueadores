@@ -1,0 +1,13 @@
+[gd_resource type="Resource" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/quest_data.gd" id="1_nm3dq"]
+
+[resource]
+script = ExtResource("1_nm3dq")
+id = &"quest_coffer"
+title = "El cofre del mercader"
+description = "Recupera el cofre escondido en el Salon del trono."
+quest_type = &"find"
+target_enemy_id = &"coffer"
+goal = 1
+reward_text = "Recompensa: 5 monedas"

@@ -1,0 +1,13 @@
+Sprites de animales
+
+Lobo: "[LPC] Wolf Animation" por William.Thompsonj, arte de Stephen Challener (Redshrike).
+  https://opengameart.org/content/lpc-wolf-animation  (CC-BY 3.0/4.0, GPL 2.0/3.0, OGA-BY 3.0)
+Jabali: "LPC Wild Boar" por Benjamin K. Smith (BenCreating), Daniel Eddeland (daneeklu) y
+  Lanea Zimmerman (Sharm). Encargado por Castelonia.
+  https://opengameart.org/content/lpc-wild-boar  (CC-BY-SA 3.0, GPL 3.0)
+Rata: "[LPC] Rat, Cat and Dog" - Rat/Cat/Dog por Tuomo Untinen (Reemax).
+  https://opengameart.org/content/lpc-rat-cat-and-dog  (CC-BY 3.0, CC-BY-SA 3.0, GPL 2.0/3.0)
+Escorpion: "Top down scorpion, animated" - Warlock's Gauntlet team (rAum, jackFlower,
+  DrZoliparia, Neil2D). https://opengameart.org/content/top-down-scorpion-animated  (CC-BY 3.0)
+Dragon (jefe): "Top down green dragon, animated" - Warlock's Gauntlet team (rAum, jackFlower,
+  DrZoliparia, Neil2D). https://opengameart.org/content/top-down-green-dragon-animated  (CC-BY 3.0)

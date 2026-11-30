@@ -1,0 +1,17 @@
+[gd_resource type="Resource" script_class="" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/quest_data.gd" id="1_q"]
+
+[resource]
+script = ExtResource("1_q")
+id = &"maz_nigromante"
+title = "La Nigromante Sombria"
+description = "Una nigromante invoca rayos y explosiones de sombra en la sala central de la tercera fila. Acercate entre sus conjuros."
+quest_type = &"kill"
+target_enemy_id = &"elite_nigromante"
+goal = 1
+reward_text = "Recompensa: Anillo del nigromante (+60 monedas)"
+reward_item = "anillo_vampiro"
+reward_coins = 60
+consume_items = false
+hint = "Sala central de la tercera fila. Cuando cargue la explosion morada, alejate y luego atacala."

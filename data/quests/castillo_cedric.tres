@@ -1,0 +1,15 @@
+[gd_resource type="Resource" script_class="" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/quest_data.gd" id="1_q"]
+
+[resource]
+script = ExtResource("1_q")
+id = &"castillo_cedric"
+title = "Las llaves del carcelero"
+description = "El carcelero de la gran prision tiene a Sir Cedric atrapado en la verguenza. Derrota al carcelero."
+quest_type = &"kill"
+target_enemy_id = &"jailer"
+goal = 1
+reward_text = "Recompensa: Baculo veloz"
+reward_item = "baculo"
+consume_items = false

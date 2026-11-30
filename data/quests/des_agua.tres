@@ -1,0 +1,17 @@
+[gd_resource type="Resource" script_class="" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/quest_data.gd" id="1_q"]
+
+[resource]
+script = ExtResource("1_q")
+id = &"des_agua"
+title = "El agua de las cupulas"
+description = "La ciudad se queda sin agua. Trae 4 odres de agua del oasis del oeste."
+quest_type = &"find"
+target_enemy_id = &"odre"
+goal = 4
+reward_text = "Recompensa: Amuleto del oasis y 15 monedas"
+reward_item = "amuleto_oasis"
+reward_coins = 15
+consume_items = true
+hint = "Los odres estan en el oasis, al oeste de la ciudad: bajando por la escalera de la meseta y cruzando los puentes sobre el rio. Cuidado con el agua, no se puede nadar."

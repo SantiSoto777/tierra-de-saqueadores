@@ -1,0 +1,19 @@
+[remap]
+
+importer="mp3"
+type="AudioStreamMP3"
+uid="uid://b82ytppju2xya"
+path="res://.godot/imported/[SIN COPYRIGHT]✔️ Mysterious LoFi Window - Janela LoFi Misteriosa🎶 [FREE]✅ #BANDASSONORAS🎧 #MISTERIO.mp3-6347fbbf4c61a11a4c98ab549e39c454.mp3str"
+
+[deps]
+
+source_file="res://assets/musica/[SIN COPYRIGHT]✔️ Mysterious LoFi Window - Janela LoFi Misteriosa🎶 [FREE]✅ #BANDASSONORAS🎧 #MISTERIO.mp3"
+dest_files=["res://.godot/imported/[SIN COPYRIGHT]✔️ Mysterious LoFi Window - Janela LoFi Misteriosa🎶 [FREE]✅ #BANDASSONORAS🎧 #MISTERIO.mp3-6347fbbf4c61a11a4c98ab549e39c454.mp3str"]
+
+[params]
+
+loop=true
+loop_offset=0.0
+bpm=0.0
+beat_count=0
+bar_beats=4

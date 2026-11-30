@@ -1,0 +1,22 @@
+[remap]
+
+importer="wavefront_obj"
+importer_version=1
+type="Mesh"
+uid="uid://drhpnyrpqtwaa"
+path="res://.godot/imported/Thirsty Corridor.obj-5302ee9761c69e0ecb141908384d71bb.mesh"
+
+[deps]
+
+files=["res://.godot/imported/Thirsty Corridor.obj-5302ee9761c69e0ecb141908384d71bb.mesh"]
+
+source_file="res://assets/dungeon desert/Thirsty Corridor/Package/Thirsty Corridor.obj"
+dest_files=["res://.godot/imported/Thirsty Corridor.obj-5302ee9761c69e0ecb141908384d71bb.mesh", "res://.godot/imported/Thirsty Corridor.obj-5302ee9761c69e0ecb141908384d71bb.mesh"]
+
+[params]
+
+generate_tangents=true
+scale_mesh=Vector3(1, 1, 1)
+offset_mesh=Vector3(0, 0, 0)
+optimize_mesh=true
+force_disable_mesh_compression=false

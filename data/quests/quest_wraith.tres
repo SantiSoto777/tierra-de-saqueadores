@@ -1,0 +1,13 @@
+[gd_resource type="Resource" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/quest_data.gd" id="1_io1bg"]
+
+[resource]
+script = ExtResource("1_io1bg")
+id = &"quest_wraith"
+title = "El espectro del santuario"
+description = "Acaba con el espectro que protege el santuario."
+quest_type = &"kill"
+target_enemy_id = &"wraith"
+goal = 1
+reward_text = "Recompensa: tesoro antiguo"

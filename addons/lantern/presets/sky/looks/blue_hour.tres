@@ -1,0 +1,14 @@
+[gd_resource type="Resource" script_class="LanternSkyLook" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://addons/lantern/lantern_sky_look.gd" id="1_look"]
+
+[resource]
+script = ExtResource("1_look")
+title = "Blue Hour"
+ambient = Color(0.3608, 0.3529, 0.6039, 1)
+lights_on = 1.0
+saturation = 0.8
+sun_dir = Vector2(-1.0, 0.0)
+sun_strength = 0.7
+sun_color = Color(0.8784, 0.502, 0.6902, 1)
+shadow_tint = Color(0.6039, 0.6039, 1, 1)

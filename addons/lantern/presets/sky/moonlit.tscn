@@ -1,0 +1,8 @@
+[gd_scene load_steps=3 format=3]
+
+[ext_resource type="Script" path="res://addons/lantern/lantern_sky.gd" id="1_sky"]
+[ext_resource type="Resource" path="res://addons/lantern/presets/sky/looks/moonlit.tres" id="2_look"]
+
+[node name="Moonlit" type="Node2D"]
+script = ExtResource("1_sky")
+look = ExtResource("2_look")

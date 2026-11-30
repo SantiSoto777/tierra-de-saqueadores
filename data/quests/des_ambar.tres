@@ -1,0 +1,17 @@
+[gd_resource type="Resource" script_class="" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/quest_data.gd" id="1_q"]
+
+[resource]
+script = ExtResource("1_q")
+id = &"des_ambar"
+title = "Ambar de la mina"
+description = "El minero necesita 5 piedras de ambar de las vetas doradas que hay sobre la mina."
+quest_type = &"find"
+target_enemy_id = &"ambar"
+goal = 5
+reward_text = "Recompensa: Anillo del viento (+15% velocidad)"
+reward_item = "anillo_viento"
+reward_coins = 0
+consume_items = true
+hint = "Equipa el pico (te lo dio el herrero de la aldea) y golpea las rocas doradas de la meseta de la mina, al sureste."

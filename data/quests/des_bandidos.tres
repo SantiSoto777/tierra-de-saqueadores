@@ -1,0 +1,17 @@
+[gd_resource type="Resource" script_class="" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/quest_data.gd" id="1_q"]
+
+[resource]
+script = ExtResource("1_q")
+id = &"des_bandidos"
+title = "Los saqueadores de las dunas"
+description = "Una banda de saqueadores asalta el camino del este. Derrota a 3 bandidos y a su jefe."
+quest_type = &"kill"
+target_enemy_id = &"bandit"
+goal = 4
+reward_text = "Recompensa: Anillo de fuerza y 20 monedas"
+reward_item = "anillo_fuerza"
+reward_coins = 20
+consume_items = false
+hint = "El campamento de los saqueadores esta al este, al pie de la meseta del obelisco. El jefe es mas duro: usa pociones y la carne asada."

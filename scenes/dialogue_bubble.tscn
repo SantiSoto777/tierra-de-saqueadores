@@ -1,0 +1,21 @@
+[gd_scene load_steps=3 format=3]
+
+[ext_resource type="Script" path="res://addons/adbox/DialogueBox.gd" id="1_bubble"]
+[ext_resource type="Texture2D" path="res://assets/ui/dialogue_bubble.png" id="2_texture"]
+
+[node name="DialogueBubble" type="NinePatchRect"]
+texture = ExtResource("2_texture")
+patch_margin_left = 16
+patch_margin_top = 16
+patch_margin_right = 16
+patch_margin_bottom = 16
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = -340.0
+offset_top = -150.0
+offset_right = 340.0
+offset_bottom = -22.0
+mouse_filter = 2
+script = ExtResource("1_bubble")

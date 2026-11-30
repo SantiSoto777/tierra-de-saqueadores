@@ -1,0 +1,15 @@
+[gd_resource type="Resource" script_class="" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/quest_data.gd" id="1_q"]
+
+[resource]
+script = ExtResource("1_q")
+id = &"castillo_pipo"
+title = "Risas para el rey"
+description = "Pipo el bufon perdio 3 cascabeles por el castillo: en la despensa, el archivo y el estudio."
+quest_type = &"find"
+target_enemy_id = &"cascabel"
+goal = 3
+reward_text = "Recompensa: Antorcha"
+reward_item = "antorcha"
+consume_items = true

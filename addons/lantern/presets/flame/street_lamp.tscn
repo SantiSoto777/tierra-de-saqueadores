@@ -1,0 +1,26 @@
+[gd_scene load_steps=5 format=3]
+
+[ext_resource type="Script" path="res://addons/lantern/lantern_light.gd" id="1_light"]
+[ext_resource type="Script" path="res://addons/lantern/lantern_cookie.gd" id="2_cookie"]
+[ext_resource type="Script" path="res://addons/lantern/lantern_source.gd" id="3_source"]
+
+[sub_resource type="Resource" id="Resource_cookie"]
+script = ExtResource("2_cookie")
+shape = 0
+fade = 0
+falloff = 1.5
+
+[node name="StreetLamp" type="PointLight2D"]
+script = ExtResource("1_light")
+cookie = SubResource("Resource_cookie")
+light_color = Color(1, 0.698, 0.2902, 1)
+intensity = 1.2
+radius = 76.0
+flicker = 1
+flicker_depth = 0.05
+flicker_speed = 0.4
+
+[node name="Source" type="Node2D" parent="."]
+script = ExtResource("3_source")
+kind = 6
+glow_color = Color(1, 0.8235, 0.4784, 1)

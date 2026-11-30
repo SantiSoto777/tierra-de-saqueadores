@@ -1,0 +1,15 @@
+[gd_resource type="Resource" script_class="" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/quest_data.gd" id="1_q"]
+
+[resource]
+script = ExtResource("1_q")
+id = &"castillo_aldric"
+title = "El honor de Sir Aldric"
+description = "Los esqueletos del castillo deshonraron a Sir Aldric. Destruye a 3 esqueletos."
+quest_type = &"kill"
+target_enemy_id = &"skeleton"
+goal = 3
+reward_text = "Recompensa: Escudo de Aldric"
+reward_item = "escudo"
+consume_items = false

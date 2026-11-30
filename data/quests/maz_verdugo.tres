@@ -1,0 +1,17 @@
+[gd_resource type="Resource" script_class="" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/quest_data.gd" id="1_q"]
+
+[resource]
+script = ExtResource("1_q")
+id = &"maz_verdugo"
+title = "El Verdugo del Abismo"
+description = "Un verdugo gigante custodia la sala del oeste de la tercera fila. Su hacha parte el suelo: aparta cuando veas el circulo rojo."
+quest_type = &"kill"
+target_enemy_id = &"elite_verdugo"
+goal = 1
+reward_text = "Recompensa: Amuleto de escama de dragon (+60 monedas)"
+reward_item = "amuleto_dragon"
+reward_coins = 60
+consume_items = false
+hint = "Sala del oeste, tercera fila de la mazmorra. Cuando salte, sal del circulo rojo."

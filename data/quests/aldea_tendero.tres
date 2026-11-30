@@ -1,0 +1,15 @@
+[gd_resource type="Resource" script_class="" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/quest_data.gd" id="1_q"]
+
+[resource]
+script = ExtResource("1_q")
+id = &"aldea_tendero"
+title = "Lobos en el claro"
+description = "Los lobos del claro del este asustan a los viajeros. Ahuyenta a 2 lobos."
+quest_type = &"kill"
+target_enemy_id = &"wolf"
+goal = 2
+reward_text = "Recompensa: Pocion de vida"
+reward_item = "pocion"
+reward_coins = 0

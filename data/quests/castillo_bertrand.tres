@@ -1,0 +1,15 @@
+[gd_resource type="Resource" script_class="" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/quest_data.gd" id="1_q"]
+
+[resource]
+script = ExtResource("1_q")
+id = &"castillo_bertrand"
+title = "La espada perdida"
+description = "Sir Bertrand perdio su espada en la cloaca, al suroeste del castillo. Encuentrala."
+quest_type = &"find"
+target_enemy_id = &"espada_caballero"
+goal = 1
+reward_text = "Recompensa: puedes quedarte la Espada del caballero"
+reward_item = "pocion"
+consume_items = false

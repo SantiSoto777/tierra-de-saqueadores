@@ -1,0 +1,27 @@
+MIT License
+
+Lantern Lite - 12 Free 2D Lighting Presets for Godot 4
+Copyright (c) 2026 Core Systems Asset Factory
+
+Permission is hereby granted, free of charge, to any person obtaining a copy of this software and associated
+documentation files (the "Software"), to deal in the Software without restriction, including without limitation the
+rights to use, copy, modify, merge, publish, distribute, sublicense, and/or sell copies of the Software, and to permit
+persons to whom the Software is furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all copies or substantial portions of the
+Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO THE
+WARRANTIES OF MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE AUTHORS OR
+COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR
+OTHERWISE, ARISING FROM, OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
+
+THE DEMO TOWN IS NOT MIT
+godot/demo/town/ holds 98 tiles from Verdant 09 Town, a paid tileset by the same studio, so the demo has a town to
+light. You may use them inside your own games, but they are NOT covered by the MIT licence above: do not redistribute
+them as a tileset, asset pack or in a template. See godot/demo/town/NOTICE.txt. Lantern itself works in any 2D scene.
+
+AI-GENERATED CODE
+This lite is AI-generated: every shader, scene and script in it was written by an AI, and every light shape, flicker,
+sky and darkness is computed at runtime by that code. The full pack (48 presets in 4 families) is at
+https://csaf.itch.io/lantern-godot

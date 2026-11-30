@@ -1,0 +1,17 @@
+[gd_resource type="Resource" script_class="" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/quest_data.gd" id="1_q"]
+
+[resource]
+script = ExtResource("1_q")
+id = &"maz_rey_bandido"
+title = "El Rey de los Saqueadores"
+description = "El jefe de todos los bandidos se esconde en la mazmorra con su botin, en la sala este de la tercera fila. Ataca en rafagas: bloquea con el escudo."
+quest_type = &"kill"
+target_enemy_id = &"bandit_king"
+goal = 1
+reward_text = "Recompensa: Anillo del rey saqueador (+120 monedas)"
+reward_item = "anillo_saqueador"
+reward_coins = 120
+consume_items = false
+hint = "Sala este de la tercera fila. Encadena tres embestidas seguidas: bloquea (clic derecho/F) o esquiva. Excalibur le hace mucho dano."

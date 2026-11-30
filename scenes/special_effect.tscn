@@ -1,0 +1,21 @@
+[gd_scene load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/special_effect.gd" id="1_script"]
+
+[node name="SpecialEffect" type="Node2D"]
+script = ExtResource("1_script")
+
+[node name="Particles" type="CPUParticles2D" parent="."]
+emitting = true
+amount = 24
+lifetime = 0.4
+one_shot = true
+explosiveness = 1.0
+direction = 0.0
+spread = 180.0
+gravity = Vector2(0, 0)
+initial_velocity_min = 80.0
+initial_velocity_max = 180.0
+scale_amount_min = 0.4
+scale_amount_max = 1.0
+color = Color(0.35, 0.85, 1, 1)
