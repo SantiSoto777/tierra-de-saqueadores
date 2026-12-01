@@ -8,29 +8,27 @@ extends SceneTree
 ## En el juego, depth_layer.gd dibuja esos pixeles encima de un personaje solo
 ## si sus pies estan por encima (detras) de la base del objeto.
 ##
-## Como se separa el objeto del suelo: se "inunda" el suelo desde las zonas
-## libres lejos de las colisiones, avanzando entre pixeles vecinos parecidos;
-## los contornos del dibujo frenan la inundacion. Lo que no se inunda y esta
-## unido a una base de colision es el objeto.
+## Como se separa el objeto del suelo: la ilustracion solo usa ~96 colores, asi
+## que se construye una paleta global del suelo muestreando las zonas donde no
+## puede haber un objeto encima; un color de esa paleta es suelo en todo el
+## mapa (incluye caminos, hierba y sombras). El agua se excluye con su mascara.
+## Lo que no es suelo y esta unido a una base de colision es el objeto. Al final
+## se rellenan los huecos pequenos de las copas para que el heroe quede tapado.
 ##
 ##   Godot --headless --path <proyecto> --script res://tools/build_depth_masks.gd [-- Mapa ...] [-- debug_dir]
 
 const MAPS: Array = ["Exterior", "Desierto", "Castillo"]
 const OUT: String = "res://assets/depth/"
-## Diferencia maxima de color (suma RGB 0-765) para seguir inundando el suelo.
-const EDGE: int = 66
 ## Altura maxima de un objeto por encima de su base y separacion lateral.
-const HMAX: int = 340
-const WMAX: int = 140
-## Celdas de distancia a una colision para sembrar suelo.
-const SEED_DIST: int = 4
-## Bloques para la paleta local del suelo y radio de la ventana (en bloques).
-const BLOCK: int = 64
-const WIN: int = 3
-## Un color es suelo si es al menos este por mil de las muestras de la zona.
-const GROUND_PERMIL: int = 3
+const HMAX: int = 460
+const WMAX: int = 240
+## Hueco maximo (area y lado) que se rellena dentro de una silueta.
+const HOLE_AREA: int = 4096
+const HOLE_SIDE: int = 110
+## Un color es suelo si es al menos este por mil de las muestras del mapa.
+const GROUND_PERMIL: int = 1
 ## Mapas con objetos del mismo tono que el suelo (piedra sobre piedra).
-const PERMIL_BY_MAP: Dictionary = {"Castillo": 9}
+const PERMIL_BY_MAP: Dictionary = {"Castillo": 3}
 var _permil: int = GROUND_PERMIL
 ## Mapas donde las bases pequenas (estatuas, faroles) llevan silueta por forma.
 const SHAPE_MAPS: Array = ["Castillo"]
@@ -143,9 +141,8 @@ func _build(map_name: String) -> void:
 				dist[ni] = dist[i] + 1
 				q.append(ni)
 
-	# Paleta del suelo por zonas: histograma de colores (4 bits por canal) de
-	# las celdas libres donde no puede haber un objeto encima (sin colision
-	# justo debajo en HMAX px) y algo separadas de las colisiones.
+	# Zonas de muestreo: celdas libres donde no puede haber un objeto encima
+	# (sin colision justo debajo en HMAX px) y algo separadas de las colisiones.
 	var shadow := PackedByteArray()
 	shadow.resize(gw * gh)
 	var reach_cells: int = HMAX / cs + 1
@@ -158,12 +155,12 @@ func _build(map_name: String) -> void:
 				since += 1
 			if since <= reach_cells:
 				shadow[gy * gw + gx] = 1
-	var bw: int = ceili(float(W) / BLOCK)
-	var bh: int = ceili(float(H) / BLOCK)
-	var raw := PackedInt32Array()
-	raw.resize(bw * bh * 4096)
-	var totals := PackedInt32Array()
-	totals.resize(bw * bh)
+	# Paleta global del suelo (5 bits por canal): la ilustracion solo usa ~96
+	# colores, asi que un color que ya aparece en suelo abierto es suelo en todo
+	# el mapa. Se muestrean las zonas donde no puede haber un objeto encima.
+	var glob := PackedInt32Array()
+	glob.resize(32768)
+	var gtot: int = 0
 	for gy in range(gh):
 		for gx in range(gw):
 			var ci0: int = gy * gw + gx
@@ -172,72 +169,20 @@ func _build(map_name: String) -> void:
 			for yy in range(gy * cs, mini((gy + 1) * cs, H), 2):
 				for xx in range(gx * cs, mini((gx + 1) * cs, W), 2):
 					var pp: int = (yy * W + xx) * 4
-					var bin: int = ((data[pp] >> 4) << 8) | ((data[pp + 1] >> 4) << 4) | (data[pp + 2] >> 4)
-					var bk: int = (yy / BLOCK) * bw + (xx / BLOCK)
-					raw[bk * 4096 + bin] += 1
-					totals[bk] += 1
-	# Paleta global (para zonas sin muestras).
-	var glob := PackedInt32Array()
-	glob.resize(4096)
-	var gtot: int = 0
-	for bk3 in range(bw * bh):
-		if totals[bk3] == 0:
-			continue
-		gtot += totals[bk3]
-		for bin5 in range(4096):
-			glob[bin5] += raw[bk3 * 4096 + bin5]
-	# Suma por ventanas (separable) de radio WIN bloques.
-	var tmp := PackedInt32Array()
-	tmp.resize(bw * bh * 4096)
-	var ttmp := PackedInt32Array()
-	ttmp.resize(bw * bh)
-	for by in range(bh):
-		for bx in range(bw):
-			var dst: int = (by * bw + bx)
-			for k in range(-WIN, WIN + 1):
-				var nbx: int = bx + k
-				if nbx < 0 or nbx >= bw:
-					continue
-				var srcb: int = by * bw + nbx
-				if totals[srcb] == 0:
-					continue
-				ttmp[dst] += totals[srcb]
-				for bin2 in range(4096):
-					var v: int = raw[srcb * 4096 + bin2]
-					if v != 0:
-						tmp[dst * 4096 + bin2] += v
-	raw.fill(0)
-	totals.fill(0)
-	for by in range(bh):
-		for bx in range(bw):
-			var dst2: int = (by * bw + bx)
-			for k2 in range(-WIN, WIN + 1):
-				var nby: int = by + k2
-				if nby < 0 or nby >= bh:
-					continue
-				var srcb2: int = nby * bw + bx
-				if ttmp[srcb2] == 0:
-					continue
-				totals[dst2] += ttmp[srcb2]
-				for bin3 in range(4096):
-					var v2: int = tmp[srcb2 * 4096 + bin3]
-					if v2 != 0:
-						raw[dst2 * 4096 + bin3] += v2
-	tmp = PackedInt32Array()
-	# reached = 1 -> parece suelo de la zona.
+					if data[pp + 3] == 0:
+						continue
+					var bin: int = ((data[pp] >> 3) << 10) | ((data[pp + 1] >> 3) << 5) | (data[pp + 2] >> 3)
+					glob[bin] += 1
+					gtot += 1
+	# reached = 1 -> suelo.
 	var reached := PackedByteArray()
 	reached.resize(W * H)
 	for p in range(W * H):
-		var x: int = p % W
-		var y: int = p / W
-		var bk2: int = (y / BLOCK) * bw + (x / BLOCK)
-		var tot: int = totals[bk2]
 		var pp2: int = p * 4
-		var bin4: int = ((data[pp2] >> 4) << 8) | ((data[pp2 + 1] >> 4) << 4) | (data[pp2 + 2] >> 4)
-		if tot < 200:
-			if glob[bin4] * 1000 >= gtot * _permil:
-				reached[p] = 1
-		elif raw[bk2 * 4096 + bin4] * 1000 >= tot * _permil:
+		if data[pp2 + 3] == 0:
+			continue
+		var bin4: int = ((data[pp2] >> 3) << 10) | ((data[pp2 + 1] >> 3) << 5) | (data[pp2 + 2] >> 3)
+		if glob[bin4] * 1000 >= gtot * _permil:
 			reached[p] = 1
 	# El agua nunca es un objeto.
 	if water != null:
@@ -246,7 +191,18 @@ func _build(map_name: String) -> void:
 			for wy in range(maxi(wtl.y, 0), mini(wtl.y + water.tile_set.tile_size.y, H)):
 				for wx in range(maxi(wtl.x, 0), mini(wtl.x + water.tile_set.tile_size.x, W)):
 					reached[wy * W + wx] = 1
-	raw = PackedInt32Array()
+	# La mascara de agua generada por make_map_fx_assets.gd (R = agua/rio,
+	# G = cascada) cubre tambien el agua que no tiene celdas en el TileMap.
+	var agua_path: String = "res://assets/maps/%s_agua.png" % map_name.to_lower()
+	if ResourceLoader.exists(agua_path):
+		var agua := Image.load_from_file(ProjectSettings.globalize_path(agua_path))
+		agua.convert(Image.FORMAT_RGBA8)
+		if agua.get_width() != W or agua.get_height() != H:
+			agua.resize(W, H, Image.INTERPOLATE_NEAREST)
+		var wd: PackedByteArray = agua.get_data()
+		for p6 in range(W * H):
+			if wd[p6 * 4] > 127 or wd[p6 * 4 + 1] > 127:
+				reached[p6] = 1
 	# Siluetas unidas a una base de colision.
 	var base := PackedInt32Array()
 	base.resize(W * H)
@@ -292,6 +248,107 @@ func _build(map_name: String) -> void:
 				sx[n3] = s3
 				oq.append(n3)
 	sx = PackedInt32Array()
+	# Relleno de huecos pequenos y encerrados (claros dentro de las copas): se
+	# marca el exterior alcanzable desde el borde; lo que queda sin marcar es un
+	# hueco y se rellena con la base del objeto que lo rodea.
+	var exterior := PackedByteArray()
+	exterior.resize(W * H)
+	var bq := PackedInt32Array()
+	for x8 in range(W):
+		if base[x8] < 0:
+			exterior[x8] = 1
+			bq.append(x8)
+		var pb8: int = (H - 1) * W + x8
+		if base[pb8] < 0 and exterior[pb8] == 0:
+			exterior[pb8] = 1
+			bq.append(pb8)
+	for y8 in range(H):
+		var pl8: int = y8 * W
+		if base[pl8] < 0 and exterior[pl8] == 0:
+			exterior[pl8] = 1
+			bq.append(pl8)
+		var pr8: int = y8 * W + W - 1
+		if base[pr8] < 0 and exterior[pr8] == 0:
+			exterior[pr8] = 1
+			bq.append(pr8)
+	var bi8: int = 0
+	while bi8 < bq.size():
+		var p8: int = bq[bi8]
+		bi8 += 1
+		var x8b: int = p8 % W
+		if x8b > 0 and exterior[p8 - 1] == 0 and base[p8 - 1] < 0:
+			exterior[p8 - 1] = 1
+			bq.append(p8 - 1)
+		if x8b + 1 < W and exterior[p8 + 1] == 0 and base[p8 + 1] < 0:
+			exterior[p8 + 1] = 1
+			bq.append(p8 + 1)
+		if p8 >= W and exterior[p8 - W] == 0 and base[p8 - W] < 0:
+			exterior[p8 - W] = 1
+			bq.append(p8 - W)
+		if p8 + W < W * H and exterior[p8 + W] == 0 and base[p8 + W] < 0:
+			exterior[p8 + W] = 1
+			bq.append(p8 + W)
+	bq = PackedInt32Array()
+	var hq := PackedInt32Array()
+	for y9 in range(H):
+		var row9: int = y9 * W
+		for x9 in range(W):
+			var p9: int = row9 + x9
+			if base[p9] >= 0 or exterior[p9] != 0:
+				continue
+			var hstart: int = hq.size()
+			hq.append(p9)
+			exterior[p9] = 2
+			var head9: int = hstart
+			var minx9: int = x9
+			var maxx9: int = x9
+			var miny9: int = y9
+			var maxy9: int = y9
+			var fb: int = -1
+			while head9 < hq.size():
+				var ph: int = hq[head9]
+				head9 += 1
+				var xh: int = ph % W
+				var yh: int = ph / W
+				minx9 = mini(minx9, xh)
+				maxx9 = maxi(maxx9, xh)
+				miny9 = mini(miny9, yh)
+				maxy9 = maxi(maxy9, yh)
+				if xh > 0:
+					var nl9: int = ph - 1
+					if base[nl9] >= 0:
+						fb = maxi(fb, base[nl9])
+					elif exterior[nl9] == 0:
+						exterior[nl9] = 2
+						hq.append(nl9)
+				if xh + 1 < W:
+					var nr9: int = ph + 1
+					if base[nr9] >= 0:
+						fb = maxi(fb, base[nr9])
+					elif exterior[nr9] == 0:
+						exterior[nr9] = 2
+						hq.append(nr9)
+				if ph >= W:
+					var nu9: int = ph - W
+					if base[nu9] >= 0:
+						fb = maxi(fb, base[nu9])
+					elif exterior[nu9] == 0:
+						exterior[nu9] = 2
+						hq.append(nu9)
+				if ph + W < W * H:
+					var nd9: int = ph + W
+					if base[nd9] >= 0:
+						fb = maxi(fb, base[nd9])
+					elif exterior[nd9] == 0:
+						exterior[nd9] = 2
+						hq.append(nd9)
+			var area9: int = hq.size() - hstart
+			if fb >= 0 and area9 <= HOLE_AREA \
+					and (maxx9 - minx9 + 1) <= HOLE_SIDE and (maxy9 - miny9 + 1) <= HOLE_SIDE:
+				for hi9 in range(hstart, hq.size()):
+					base[hq[hi9]] = fb
+	hq = PackedInt32Array()
+	exterior = PackedByteArray()
 	# Bases pequenas (piedra sobre piedra): silueta aproximada por forma.
 	if _shape:
 		var seen := PackedByteArray()
@@ -327,12 +384,19 @@ func _build(map_name: String) -> void:
 			var bhpx: int = (maxy - miny + 1) * cs
 			if bwpx > 64 or bhpx > 48 or n5 > 12:
 				continue
-			var bottom5: int = (maxy + 1) * cs
+			var bottom5: int = mini((maxy + 1) * cs, H)
 			var cxp: int = (minx * cs + (maxx + 1) * cs) / 2
-			var half5: int = maxi(bwpx, 18)
-			var top5: int = bottom5 - clampi(int(bwpx * 4.4), 140, 160)
-			for yy5 in range(maxi(top5, 0), mini(bottom5, H)):
-				for xx5 in range(maxi(cxp - half5, 0), mini(cxp + half5, W)):
+			# Capsula (arco arriba, base plana) en vez de un rectangulo.
+			var rad5: int = clampi(bwpx / 2 + 3, 10, 30)
+			var hgt5: int = clampi(int(bwpx * 3.4), 120, 180)
+			var top5: int = bottom5 - hgt5
+			var cap_y: int = top5 + rad5
+			for yy5 in range(maxi(top5, 0), bottom5):
+				var halfw: int = rad5
+				if yy5 < cap_y:
+					var dy5: float = float(cap_y - yy5)
+					halfw = int(sqrt(maxf(0.0, float(rad5 * rad5) - dy5 * dy5)))
+				for xx5 in range(maxi(cxp - halfw, 0), mini(cxp + halfw + 1, W)):
 					var p5b: int = yy5 * W + xx5
 					if base[p5b] < 0:
 						base[p5b] = bottom5
