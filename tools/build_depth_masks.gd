@@ -27,12 +27,39 @@ const HOLE_AREA: int = 4096
 const HOLE_SIDE: int = 110
 ## Un color es suelo si es al menos este por mil de las muestras del mapa.
 const GROUND_PERMIL: int = 1
+## Umbral estricto para los pixeles que caen DENTRO de una zona de colision:
+## ahi el dibujo es casi todo objeto, asi que se exige mucha mas presencia para
+## considerar un color "suelo". Asi entran copas, tejados y maderas que
+## comparten tono con el suelo sin llenar de parches el suelo caminable.
+const STRICT_PERMIL: int = 8
 ## Mapas con objetos del mismo tono que el suelo (piedra sobre piedra).
 const PERMIL_BY_MAP: Dictionary = {"Castillo": 3}
+## Mapas con objetos de tono claro parecido al suelo: umbral estricto mas alto.
+const STRICT_BY_MAP: Dictionary = {"Castillo": 14}
 var _permil: int = GROUND_PERMIL
-## Mapas donde las bases pequenas (estatuas, faroles) llevan silueta por forma.
+var _strict: int = STRICT_PERMIL
+## Props al aire libre sin colision que tambien deben tapar al heroe: cajas en
+## px de mundo (x, y, ancho, alto) con la base en el borde inferior.
+const PROPS: Dictionary = {
+	"Exterior": [
+		# Farolas del pueblo: caja ajustada al farol (poste y linterna), con la
+		# base en el borde inferior. Posiciones de sus luces en build_ref_maps.gd.
+		Rect2i(1308, 680, 24, 150),   # luz (660,352)
+		Rect2i(1798, 526, 24, 150),   # luz (905,275)
+		Rect2i(1688, 856, 24, 150),   # luz (850,440)
+		Rect2i(1064, 952, 24, 150),   # luz (538,488)
+	],
+}
+## Mapas donde las bases pequenas (estatuas, faroles, troncos) llevan silueta
+## por forma: la colision solo marca el pie del objeto, asi que se levanta una
+## copa aproximada desde su base.
 const SHAPE_MAPS: Array = ["Castillo"]
+## Limites (ancho, alto en px y celdas) del grupo solido que recibe la copa.
+const SHAPE_MAX_BY_MAP: Dictionary = {
+	"Castillo": Vector3i(64, 48, 12),
+}
 var _shape: bool = false
+var _shape_max: Vector3i = Vector3i(64, 48, 12)
 
 var _debug: String = ""
 
@@ -51,7 +78,9 @@ func _init() -> void:
 	for m in maps:
 		var t0: int = Time.get_ticks_msec()
 		_permil = int(PERMIL_BY_MAP.get(m, GROUND_PERMIL))
+		_strict = int(STRICT_BY_MAP.get(m, STRICT_PERMIL))
 		_shape = m in SHAPE_MAPS
+		_shape_max = SHAPE_MAX_BY_MAP.get(m, Vector3i(64, 48, 12))
 		_build(m)
 		print("%s listo en %.1f s" % [m, (Time.get_ticks_msec() - t0) / 1000.0])
 	quit()
@@ -174,9 +203,12 @@ func _build(map_name: String) -> void:
 					var bin: int = ((data[pp] >> 3) << 10) | ((data[pp + 1] >> 3) << 5) | (data[pp + 2] >> 3)
 					glob[bin] += 1
 					gtot += 1
-	# reached = 1 -> suelo.
+	# reached = 1 -> suelo (paleta permisiva, para el suelo caminable);
+	# reached_strict = 1 -> suelo (paleta estricta, para dentro de colisiones).
 	var reached := PackedByteArray()
 	reached.resize(W * H)
+	var reached_strict := PackedByteArray()
+	reached_strict.resize(W * H)
 	for p in range(W * H):
 		var pp2: int = p * 4
 		if data[pp2 + 3] == 0:
@@ -184,6 +216,8 @@ func _build(map_name: String) -> void:
 		var bin4: int = ((data[pp2] >> 3) << 10) | ((data[pp2 + 1] >> 3) << 5) | (data[pp2 + 2] >> 3)
 		if glob[bin4] * 1000 >= gtot * _permil:
 			reached[p] = 1
+		if glob[bin4] * 1000 >= gtot * _strict:
+			reached_strict[p] = 1
 	# El agua nunca es un objeto.
 	if water != null:
 		for wc in water.get_used_cells(0):
@@ -191,6 +225,7 @@ func _build(map_name: String) -> void:
 			for wy in range(maxi(wtl.y, 0), mini(wtl.y + water.tile_set.tile_size.y, H)):
 				for wx in range(maxi(wtl.x, 0), mini(wtl.x + water.tile_set.tile_size.x, W)):
 					reached[wy * W + wx] = 1
+					reached_strict[wy * W + wx] = 1
 	# La mascara de agua generada por make_map_fx_assets.gd (R = agua/rio,
 	# G = cascada) cubre tambien el agua que no tiene celdas en el TileMap.
 	var agua_path: String = "res://assets/maps/%s_agua.png" % map_name.to_lower()
@@ -203,6 +238,7 @@ func _build(map_name: String) -> void:
 		for p6 in range(W * H):
 			if wd[p6 * 4] > 127 or wd[p6 * 4 + 1] > 127:
 				reached[p6] = 1
+				reached_strict[p6] = 1
 	# Siluetas unidas a una base de colision.
 	var base := PackedInt32Array()
 	base.resize(W * H)
@@ -219,7 +255,7 @@ func _build(map_name: String) -> void:
 			for yy in range(gy * cs, mini((gy + 1) * cs, H)):
 				for xx in range(gx * cs, mini((gx + 1) * cs, W)):
 					var p2: int = yy * W + xx
-					if reached[p2] == 0 and base[p2] < 0 and data[p2 * 4 + 3] > 0:
+					if reached_strict[p2] == 0 and base[p2] < 0 and data[p2 * 4 + 3] > 0:
 						base[p2] = bot
 						sx[p2] = xx
 						oq.append(p2)
@@ -382,7 +418,7 @@ func _build(map_name: String) -> void:
 					stack.append(nc)
 			var bwpx: int = (maxx - minx + 1) * cs
 			var bhpx: int = (maxy - miny + 1) * cs
-			if bwpx > 64 or bhpx > 48 or n5 > 12:
+			if bwpx > _shape_max.x or bhpx > _shape_max.y or n5 > _shape_max.z:
 				continue
 			var bottom5: int = mini((maxy + 1) * cs, H)
 			var cxp: int = (minx * cs + (maxx + 1) * cs) / 2
@@ -400,6 +436,49 @@ func _build(map_name: String) -> void:
 					var p5b: int = yy5 * W + xx5
 					if base[p5b] < 0:
 						base[p5b] = bottom5
+	# Props sin colision (farolas): dentro de cada caja se separa el prop del
+	# suelo con los colores del borde de la caja (el borde es suelo, el poste y
+	# la linterna no). La base es el borde inferior de la caja.
+	for box in PROPS.get(map_name, []):
+		var r: Rect2i = box
+		var x0: int = maxi(r.position.x, 0)
+		var y0: int = maxi(r.position.y, 0)
+		var x1: int = mini(r.position.x + r.size.x, W)
+		var y1: int = mini(r.position.y + r.size.y, H)
+		if x1 - x0 < 4 or y1 - y0 < 4:
+			continue
+		var ring: Dictionary = {}
+		var ring_n: int = 0
+		for yy in range(y0, y1):
+			for xx in [x0, x0 + 1, x1 - 2, x1 - 1]:
+				var p6: int = (yy * W + xx) * 4
+				if data[p6 + 3] == 0:
+					continue
+				var k6: int = (data[p6] << 16) | (data[p6 + 1] << 8) | data[p6 + 2]
+				ring[k6] = int(ring.get(k6, 0)) + 1
+				ring_n += 1
+		for xx in range(x0, x1):
+			for yy in [y0, y0 + 1, y1 - 2, y1 - 1]:
+				var p7: int = (yy * W + xx) * 4
+				if data[p7 + 3] == 0:
+					continue
+				var k7: int = (data[p7] << 16) | (data[p7 + 1] << 8) | data[p7 + 2]
+				ring[k7] = int(ring.get(k7, 0)) + 1
+				ring_n += 1
+		if ring_n == 0:
+			continue
+		for yy2 in range(y0, y1):
+			for xx2 in range(x0, x1):
+				var p8: int = yy2 * W + xx2
+				if base[p8] >= 0:
+					continue
+				var p8b: int = p8 * 4
+				if data[p8b + 3] == 0:
+					continue
+				var k8: int = (data[p8b] << 16) | (data[p8b + 1] << 8) | data[p8b + 2]
+				if int(ring.get(k8, 0)) * 100 >= ring_n * 5:
+					continue
+				base[p8] = y1
 	# Salida.
 	var out_c := PackedByteArray()
 	out_c.resize(W * H * 4)
